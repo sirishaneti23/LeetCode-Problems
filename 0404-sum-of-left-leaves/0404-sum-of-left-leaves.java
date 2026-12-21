@@ -13,6 +13,9 @@
  *     }
  * }
  */
+
+ /*
+ // using queue
 class Solution {
     public int sumOfLeftLeaves(TreeNode root) {
         Queue <TreeNode> queue = new LinkedList<>();
@@ -40,6 +43,28 @@ class Solution {
                 queue.add(node.right);
             }
         }
+        return sum;
+    }
+}
+*/
+
+//using dfs
+class Solution
+{
+    int sum = 0;
+    public int sumOfLeftLeaves(TreeNode root)
+    {
+        if(root == null)
+        {
+            return 0;
+        }
+
+        if(root.left != null && root.left.left == null && root.left.right == null)
+        {
+            sum += root.left.val;
+        }
+        sumOfLeftLeaves(root.left);
+        sumOfLeftLeaves(root.right);
         return sum;
     }
 }
